@@ -9,10 +9,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4.1.1
 
-      - env:
-          ISSUE_TITLE: ${{ github.event.issue.title }}
+      - name: Check Issue title
+        env:
+          TITLE: ${{ github.event.issue.title }}
         run: |
-          if [[ "$ISSUE_TITLE" == *"bug"* ]]; then
+          if [[ "$TITLE" == *"bug"* ]]; then
             echo "Issue is about a bug!"
           else
             echo "Issue is not about a bug"
